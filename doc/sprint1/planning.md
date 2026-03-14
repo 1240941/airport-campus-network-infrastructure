@@ -18,7 +18,7 @@ In this section, all technical decisions taken in the planning meeting are regis
 * **Backbone cabling (Fiber):** OM4 Optical Fiber (for both Campus and Vertical/Building Backbones) to ensure higher bandwidth and future-proofing.
 * **Telecommunication Enclosures:** All cross-connect hardware calculations will include a 100% over-dimensioning factor to accommodate future expansions.
 * **Standard Outlet Density:** 2 network outlets per 10 m² of work area.
-* **Wireless Coverage:** Minimum of 1 Access Point (AP) per 250 m², with at least 1 AP per standard room to ensure full Wi-Fi coverage across all targeted floors.
+* **Wireless Coverage:** Minimum of 1 Access Point (AP) per 50m diameter.
 
 # 3. Subtasks assignment #
 
