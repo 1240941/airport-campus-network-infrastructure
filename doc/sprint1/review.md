@@ -28,8 +28,7 @@ Unimplemented features and issues solving is assigned to the same member on the 
 ## 2.2. 1240941 - Structured cable design for Terminal 3 #
 ### Totally implemented with issues. ###
 -Had some problems calculating the meters for the cables, I used a average of meters for one outlet than multiplied the number of outlets per cp
-The number of outlets in room X is incorrect.
 ## 2.3. 1240590 - Structured cable design for Terminal 2 #
 ### Partially implemented with issues. ###
-Problems making the inventory for the terminal, and couldn't implement the backbone for all the terminals.
+Problems making the inventory for the terminal, also did an average to calculate meter of cables, and couldn't implement the backbone for all the terminals.
 
