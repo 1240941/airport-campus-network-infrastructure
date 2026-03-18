@@ -13,7 +13,6 @@ One by one, each team member presents his/her outcomes to the team, the team ass
 The subtask backlog accomplishment can be assessed as one of:
 
 
-    1240906 - Totally implemented with issues, had some problems calculating the meters for the cables, I used a average of meters for one outlet than multiplied.
   * Totally implemented with no issues
   * Totally implemented with issues
   * Partially implemented with no issues
@@ -25,12 +24,12 @@ Unimplemented features and issues solving is assigned to the same member on the 
 
 ## 2.1. 1240906 - Structured cable design for Terminal 5 #
 ### Totally implemented with issues. ###
-- Had some problems calculating the meters for the cables, I used a average of meters for one outlet than multiplied. Had also some problems deciding the location of the CP.
-## 2.2. 2222222 - Structured cable design for Terminal Y #
+- Had some problems calculating the meters for the cables, I used a average of meters for one outlet than multiplied the number of outlets per cp. Had also some problems deciding the location of the CP.
+## 2.2. 1240941 - Structured cable design for Terminal 3 #
 ### Totally implemented with issues. ###
+-Had some problems calculating the meters for the cables, I used a average of meters for one outlet than multiplied the number of outlets per cp
 The number of outlets in room X is incorrect.
-## 2.3. 3333333 - Structured cable design for Terminal Z #
+## 2.3. 1240590 - Structured cable design for Terminal 2 #
 ### Partially implemented with issues. ###
-A better solution for the cable pathways in Level 0 between the floor distributer and rooms Z and Y should be found.
-## 2.4. 4444444 - Structured cable design for Terminal T #
-### Totally implemented with no issues. ###
+Problems making the inventory for the terminal, and couldn't implement the backbone for all the terminals.
+
