@@ -1,0 +1,101 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname T5_Router
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX10174VOE-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.771
+ encapsulation dot1Q 771
+ ip address 10.62.128.5 255.255.255.0
+!
+interface FastEthernet0/0.781
+ encapsulation dot1Q 781
+ ip address 10.62.224.1 255.255.248.0
+!
+interface FastEthernet0/0.782
+ encapsulation dot1Q 782
+ ip address 10.62.192.1 255.255.224.0
+!
+interface FastEthernet0/0.783
+ encapsulation dot1Q 783
+ ip address 10.62.232.1 255.255.252.0
+!
+interface FastEthernet0/0.784
+ encapsulation dot1Q 784
+ ip address 10.62.236.1 255.255.255.0
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 10.62.128.2 
+ip route 10.62.128.0 255.255.240.0 10.62.128.2 
+ip route 10.62.144.0 255.255.240.0 10.62.128.3 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
