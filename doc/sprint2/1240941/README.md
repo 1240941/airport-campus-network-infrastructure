@@ -48,18 +48,31 @@ A interface FastEthernet0/0 do router opera em modo Router-on-a-stick:
 |Fa0/0.779|	779|	10.62.144.1	|255.255.254.0|	Gateway VoIP (DHCP Opt 150)|
 |Fa0/0.780|	780	|10.62.146.1|	255.255.255.0|	Gateway DMZ Servidores|
 
-## 5. Serviços de Voz e DHCP
+
+## 5. Tabela de Routing Estático do T3-Router
+As rotas abaixo foram configuradas para permitir a comunicação bidirecional entre o Terminal 3 e o restante campus através do backbone (VLAN 771):
+
+|Destino|Máscara|Next-hop|Função|
+|------|--------|--------|------|
+|10.62.128.2	|255.255.255.255	|(Direto)	|IP do Router T2 (Saída Internet)|
+|10.62.128.5	|55.255.255.255	|Direto)	|IP do Router T5|
+|10.62.224.0|	255.255.248.0|	10.62.128.5	|Rede de Users do Terminal 5|
+|10.62.192.0|	255.255.224.0|	10.62.128.5	Rede Wi-Fi do Terminal 5|
+|0.0.0.0|	0.0.0.0|	10.62.128.2	|Default Route (Internet via T2)|
+
+
+## 6. Serviços de Voz e DHCP
 Um dos marcos deste Sprint foi a implementação do serviço de telefonia IP:
 * **DHCP Pool (VOIP_T3):** Configurado com option 150 ip 10.62.144.1 para provisionamento automático.
 * **Telephony Service:** Ativação do SCCP no Router para gestão de ephones.
 * **Resultados:** Atribuição bem-sucedida do número 1001 ao IP Phone via porta de Consolidation Point (CP).
 
-## 6. Arquitetura de Switching
+## 7. Arquitetura de Switching
 * **Uplinks:** Conexão entre IC e HC via Fibra Ótica Multimodo (OS4).
 * **Acesso:** Portas configuradas com switchport voice vlan 779 e spanning-tree portfast para garantir convergência rápida e QoS básico para voz.
 * **VTP:** Operando em modo Client sob o domínio rc2526deg4.
 
-## 7. Testes e Verificação (Resultados Reais)
+## 8. Testes e Verificação (Resultados Reais)
 1. **Conetividade VoIP:** O telefone registou-se no Router e obteve o IP 10.62.144.2 (via show ip dhcp binding).
 2. **Tabela MAC:** Verificação no Switch CP da coexistência de dispositivos de dados e voz na mesma porta física (VLAN 777 e 779).
 3. **Routing Externo:** Pings bem-sucedidos para o T2-Router (10.62.128.2) e T5-Router (10.62.128.5).
