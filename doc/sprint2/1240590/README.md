@@ -90,4 +90,4 @@ A topologia segue o modelo hierárquico:
 - `show vlan brief` (Distribuição das portas de acesso).
 
 ---
-**Responsável:** 1240906 (Terminal 2)
+**Responsável:** 1240590 (Terminal 2)
