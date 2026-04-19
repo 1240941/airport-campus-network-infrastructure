@@ -1,0 +1,117 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname T2_Router
+!
+!
+!
+!
+!
+ip dhcp pool VOIP_POOL
+ network 10.62.144.0 255.255.254.0
+ default-router 10.62.144.1
+ option 150 ip 10.62.144.1
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX10173IW6-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.771
+ encapsulation dot1Q 771
+ ip address 10.62.128.1 255.255.255.0
+ ip nat inside
+!
+interface FastEthernet0/0.772
+ description VLAN 772 - Switches DMZ
+ encapsulation dot1Q 772
+ ip address 10.62.130.137 255.255.255.248
+ ip nat inside
+!
+interface FastEthernet0/0.773
+ encapsulation dot1Q 773
+ ip address 10.62.132.1 255.255.252.0
+ ip nat inside
+!
+interface FastEthernet0/0.774
+ encapsulation dot1Q 774
+ ip address 10.62.136.1 255.255.254.0
+ ip nat inside
+!
+interface FastEthernet0/0.775
+ encapsulation dot1Q 775
+ ip address 10.62.144.1 255.255.254.0
+ ip nat inside
+!
+interface FastEthernet0/0.776
+ encapsulation dot1Q 776
+ ip address 10.62.146.1 255.255.255.128
+ ip nat inside
+!
+interface FastEthernet0/1
+ ip address 89.73.67.125 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip nat inside source list 1 interface FastEthernet0/1 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 89.73.67.126 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 10.62.130.136 0.0.0.7
+access-list 1 permit 10.62.132.0 0.0.3.255
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
