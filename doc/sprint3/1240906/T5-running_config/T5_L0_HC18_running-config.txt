@@ -1,0 +1,109 @@
+!
+version 12.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname T5_L0_HC18
+!
+!
+!
+ptp clock transparent domain 0 profile default
+!
+vtp domain rc2526deg4
+vtp mode transparent
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan 771
+ name DMZ_Terminals
+!
+vlan 772
+ name DMZ_Switches
+!
+vlan 773
+ name T2_User
+!
+vlan 774
+ name T2_WiFi
+!
+vlan 775
+ name T2_VoIP
+!
+vlan 776
+ name T2_Servers
+!
+vlan 777
+ name T3_User
+!
+vlan 778
+ name T3_WiFi
+!
+vlan 779
+ name T3_VoIP
+!
+vlan 780
+ name T3_Servers
+!
+vlan 781
+ name USERS
+!
+vlan 782
+ name WIFI
+!
+vlan 783
+ name VOIP
+!
+vlan 784
+ name SERVERS
+!
+interface FastEthernet0/1
+ switchport mode trunk
+!
+interface FastEthernet1/1
+ switchport mode trunk
+!
+interface FastEthernet2/1
+ switchport mode trunk
+!
+interface Ethernet3/1
+!
+interface GigabitEthernet4/1
+!
+interface GigabitEthernet5/1
+!
+interface GigabitEthernet6/1
+!
+interface GigabitEthernet7/1
+!
+interface FastEthernet8/1
+ switchport mode trunk
+!
+interface FastEthernet9/1
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan772
+ ip address 10.62.130.53 255.255.254.0
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+

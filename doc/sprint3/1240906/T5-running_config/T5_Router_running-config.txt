@@ -1,0 +1,160 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname T5_Router
+!
+!
+!
+!
+!
+ip dhcp pool T5-USERS
+ network 10.62.224.0 255.255.248.0
+ default-router 10.62.224.1
+ dns-server 10.62.236.10
+ domain-name terminal-5.rcomp-25-26-de-g4
+ip dhcp pool T5-WIFI
+ network 10.62.192.0 255.255.224.0
+ default-router 10.62.192.1
+ dns-server 10.62.236.10
+ domain-name terminal-5.rcomp-25-26-de-g4
+ip dhcp pool T5-VOIP
+ network 10.62.232.0 255.255.252.0
+ default-router 10.62.232.1
+ option 150 ip 10.62.232.1
+ dns-server 10.62.236.10
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX1017OJSW-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.771
+ encapsulation dot1Q 771
+ ip address 10.62.128.5 255.255.255.0
+ ip access-group T5_BACKBONE_IN in
+!
+interface FastEthernet0/0.781
+ encapsulation dot1Q 781
+ ip address 10.62.224.1 255.255.248.0
+!
+interface FastEthernet0/0.782
+ encapsulation dot1Q 782
+ ip address 10.62.192.1 255.255.224.0
+!
+interface FastEthernet0/0.783
+ encapsulation dot1Q 783
+ ip address 10.62.232.1 255.255.252.0
+!
+interface FastEthernet0/0.784
+ encapsulation dot1Q 784
+ ip address 10.62.236.1 255.255.255.0
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.62.128.0 0.0.0.255 area 0
+ network 10.62.192.0 0.0.63.255 area 5
+!
+ip nat inside source static tcp 10.62.236.10 80 10.62.128.5 80 
+ip nat inside source static tcp 10.62.236.10 443 10.62.128.5 443 
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended T5_BACKBONE_IN
+ deny ip 10.62.192.0 0.0.63.255 any
+ permit icmp any any echo
+ permit icmp any any echo-reply
+ permit udp any host 10.62.236.10 eq domain
+ permit tcp any host 10.62.236.10 eq domain
+ permit tcp any host 10.62.236.10 eq www
+ permit tcp any host 10.62.236.10 eq 443
+ deny ip any 10.62.236.0 0.0.0.255
+ permit ospf any any
+ permit udp any host 10.62.128.5 eq bootps
+ permit udp any host 10.62.128.5 eq bootpc
+ deny ip any host 10.62.128.5
+ permit ip any any
+!
+!
+!
+!
+!
+telephony-service
+ max-ephones 5
+ max-dn 5
+ ip source-address 10.62.232.1 port 2000
+ auto assign 1 to 5
+ create cnf-files version-stamp Jan 01 2002 00:00:00
+!
+ephone-dn 1
+ number 5001
+!
+ephone-dn 2
+ number 5002
+!
+ephone 1
+ device-security-mode none
+ mac-address 0030.F24D.0379
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 000C.CFB8.69A8
+ type 7960
+ button 1:2
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
