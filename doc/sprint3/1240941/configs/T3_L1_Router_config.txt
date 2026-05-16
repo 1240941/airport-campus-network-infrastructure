@@ -1,0 +1,175 @@
+Current configuration : 3058 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname T3_L1_Router
+!
+!
+!
+!
+ip dhcp excluded-address 10.62.148.1
+ip dhcp excluded-address 10.62.152.1
+!
+ip dhcp pool POOL_USERS_T3
+ network 10.62.148.0 255.255.252.0
+ default-router 10.62.148.1
+ dns-server 10.62.146.10
+ domain-name terminal-3.rcomp-25-26-de-g4
+ip dhcp pool POOL_WIFI_T3
+ network 10.62.152.0 255.255.248.0
+ default-router 10.62.152.1
+ dns-server 10.62.146.10
+ domain-name terminal-3.rcomp-25-26-de-g4
+ip dhcp pool POOL_VOIP_T3
+ network 10.62.144.0 255.255.254.0
+ default-router 10.62.144.1
+ option 150 ip 10.62.144.1
+ dns-server 10.62.146.2
+ domain-name terminal-3.rcomp-25-26-de-g4
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX10174RQN-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.771
+ description Ligacao ao Backbone
+ encapsulation dot1Q 771
+ ip address 10.62.128.3 255.255.255.0
+ ip nat outside
+ ip access-group FW_TERMINAL_3 in
+!
+interface FastEthernet0/0.777
+ description Gateway PCs T3
+ encapsulation dot1Q 777
+ ip address 10.62.148.1 255.255.252.0
+!
+interface FastEthernet0/0.778
+ description Gateway Wi-Fi T3
+ encapsulation dot1Q 778
+ ip address 10.62.152.1 255.255.248.0
+!
+interface FastEthernet0/0.779
+ description Gateway VoIP T3
+ encapsulation dot1Q 779
+ ip address 10.62.144.1 255.255.254.0
+!
+interface FastEthernet0/0.780
+ encapsulation dot1Q 780
+ ip address 10.62.146.1 255.255.255.0
+ ip nat inside
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.62.128.0 0.0.0.255 area 0
+ network 10.62.148.0 0.0.3.255 area 3
+ network 10.62.152.0 0.0.7.255 area 3
+ network 10.62.144.0 0.0.0.255 area 3
+ network 10.62.146.0 0.0.0.255 area 3
+!
+ip nat inside source static tcp 10.62.146.3 80 10.62.128.3 80
+ip nat inside source static tcp 10.62.146.3 443 10.62.128.3 443
+ip classless
+ip route 10.62.128.0 255.255.255.0 10.62.128.2
+ip route 10.62.128.0 255.255.255.0 10.62.128.1
+!
+ip flow-export version 9
+!
+!
+ip access-list extended FW_TERMINAL_3
+ permit ospf any any
+ permit tcp any host 10.62.146.3 eq www
+ permit tcp any host 10.62.146.3 eq 443
+ permit udp any host 10.62.146.10 eq domain
+ permit tcp any host 10.62.146.10 eq domain
+ permit icmp any any
+ deny ip any any
+!
+!
+!
+!
+!
+dial-peer voice 2 voip
+ destination-pattern 2...
+ session target ipv4:10.62.128.2
+!
+dial-peer voice 5 voip
+ destination-pattern 5...
+ session target ipv4:10.62.128.5
+!
+telephony-service
+ max-ephones 5
+ max-dn 5
+ ip source-address 10.62.144.1 port 2000
+ auto assign 4 to 6
+!
+ephone-dn 1
+ number 3001
+!
+ephone-dn 2
+ number 3002
+!
+ephone 1
+ device-security-mode none
+ mac-address 0060.4761.D728
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 00D0.D367.CB7D
+ type 7960
+ button 1:2
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
