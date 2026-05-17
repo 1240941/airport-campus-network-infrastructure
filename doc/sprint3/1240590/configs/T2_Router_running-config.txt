@@ -1,0 +1,197 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname T2_Router
+!
+!
+!
+!
+ip dhcp excluded-address 10.62.144.1
+ip dhcp excluded-address 10.62.132.1
+ip dhcp excluded-address 10.62.136.1
+!
+ip dhcp pool VOIP_POOL
+ network 10.62.144.0 255.255.254.0
+ default-router 10.62.144.1
+ option 150 ip 10.62.144.1
+ip dhcp pool T2_USERS
+ network 10.62.132.0 255.255.252.0
+ default-router 10.62.132.1
+ dns-server 10.62.146.10
+ domain-name rcomp-25-26-de-g4
+ip dhcp pool T2_WIFI
+ network 10.62.136.0 255.255.254.0
+ default-router 10.62.136.1
+ dns-server 10.62.146.10
+ domain-name rcomp-25-26-de-g4
+ip dhcp pool T2_VOIP
+ network 10.62.144.0 255.255.254.0
+ default-router 10.62.144.1
+ option 150 ip 10.62.144.1
+ dns-server 10.62.146.10
+ domain-name rcomp-25-26-de-g4
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX10173IW6-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.771
+ encapsulation dot1Q 771
+ ip address 10.62.128.1 255.255.255.0
+ ip nat outside
+ ip access-group T2-FIREWALL in
+!
+interface FastEthernet0/0.772
+ description VLAN 772 - Switches DMZ
+ encapsulation dot1Q 772
+ ip address 10.62.130.137 255.255.255.248
+ ip nat inside
+!
+interface FastEthernet0/0.773
+ encapsulation dot1Q 773
+ ip address 10.62.132.1 255.255.252.0
+ ip nat inside
+!
+interface FastEthernet0/0.774
+ encapsulation dot1Q 774
+ ip address 10.62.136.1 255.255.254.0
+ ip nat inside
+!
+interface FastEthernet0/0.775
+ encapsulation dot1Q 775
+ ip address 10.62.144.1 255.255.254.0
+ ip nat inside
+!
+interface FastEthernet0/0.776
+ encapsulation dot1Q 776
+ ip address 10.62.146.1 255.255.255.128
+ ip nat inside
+!
+interface FastEthernet0/1
+ ip address 89.73.67.125 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.62.128.0 0.0.0.255 area 0
+ network 10.62.128.0 0.0.15.255 area 2
+ default-information originate
+!
+ip nat inside source list 1 interface FastEthernet0/1 overload
+ip nat inside source static tcp 10.62.146.11 80 10.62.128.1 80 
+ip nat inside source static tcp 10.62.146.11 443 10.62.128.1 443 
+ip classless
+ip route 0.0.0.0 0.0.0.0 89.73.67.126 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 10.62.130.136 0.0.0.7
+access-list 1 permit 10.62.132.0 0.0.3.255
+ip access-list extended T2-FIREWALL
+ deny ip 10.62.128.0 0.0.15.255 any
+ permit icmp any any echo
+ permit icmp any any echo-reply
+ permit udp any host 10.62.146.10 eq domain
+ permit tcp any host 10.62.146.10 eq domain
+ permit tcp any host 10.62.146.10 eq www
+ permit tcp any host 10.62.146.10 eq 443
+ permit tcp any host 10.62.146.11 eq www
+ permit tcp any host 10.62.146.11 eq 443
+ deny ip any 10.62.146.0 0.0.1.255
+ permit ospf any any
+ permit udp any any eq bootps
+ permit udp any any eq bootpc
+ permit udp any any eq tftp
+ permit tcp any any eq 2000
+ permit udp any any range 16384 32767
+ deny ip any host 10.62.128.1
+ permit ip any any
+!
+!
+!
+!
+!
+dial-peer voice 3 voip
+ destination-pattern 3...
+ session target ipv4:10.62.128.3
+!
+dial-peer voice 5 voip
+ destination-pattern 5...
+ session target ipv4:10.62.128.5
+!
+telephony-service
+ max-ephones 5
+ max-dn 5
+ ip source-address 10.62.144.1 port 2000
+ auto assign 1 to 5
+!
+ephone-dn 2
+ number 2002
+!
+ephone-dn 1
+ number 2001
+!
+ephone 1
+ device-security-mode none
+ mac-address 0060.5CED.C278
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 0002.4A8C.310A
+ type 7960
+ button 1:2
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
